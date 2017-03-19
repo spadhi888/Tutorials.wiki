@@ -64,29 +64,29 @@ For purposes of the demo, the setup-annex helper script will create 1 worker nod
 Run the quickstart tutorial:
 
 <div class="highlighter-rouge"><pre class="highlight"><code>
-`$ tutorial annex`
-
-`$ cd tutorial-annex`
-
+$ tutorial annex
+$ cd tutorial-annex
+</code></pre></div>
 # Tutorial jobs
 
 Inside the tutorial directory you will find a sample executable:
+<div class="highlighter-rouge"><pre class="highlight"><code>
+ #!/bin/bash
+ # short.sh: a short discovery job
+printf "Start time: "; /bin/date
+printf "Job is running on node: "; /bin/hostname
+printf "Job running as user: "; /usr/bin/id
+printf "Job is running in directory: "; /bin/pwd
+echo
+echo "Working hard..."
+sleep 20
+echo "Science complete!"
+</code></pre></div>
 
-`#!/bin/bash
- # short.sh: a short discovery job`
-`printf "Start time: "; /bin/date`
-`printf "Job is running on node: "; /bin/hostname`
-`printf "Job running as user: "; /usr/bin/id`
-`printf "Job is running in directory: "; /bin/pwd`
-`echo`
-`echo "Working hard..."`
-`sleep 20`
-`echo "Science complete!"`
-
-HTCondor submit file
+# HTCondor submit file
 
 So far, so good! Let's look at a the submit file ec2-job.submit
-
+<div class="highlighter-rouge"><pre class="highlight"><code>
 # The UNIVERSE defines an execution environment. You will almost always use VANILLA.
 Universe = vanilla
 
@@ -122,68 +122,71 @@ periodic_release =  (NumJobStarts < 5) && ((CurrentTime - EnteredCurrentStatus) 
 # QUEUE is the "start button" - it launches any jobs that have been
 # specified thus far.
 Queue 1
-
-Submit the job
+</code></pre></div>
+# Submit the job
 
 Submit the job using condor_submit:
-
+<div class="highlighter-rouge"><pre class="highlight"><code>
 $ condor_submit ec2-job.submit
 Submitting job(s). 
 1 job(s) submitted to cluster 823.
+</code></pre></div>
 
-Check the job status
+# Check the job status
 
 The condor_q command tells the status of currently running jobs. Generally you will want to limit it to your own jobs:
-
+<div class="highlighter-rouge"><pre class="highlight"><code>
 $ condor_q netid
 -- Submitter: login01.osgconnect.net : <128.135.158.173:43606> : login01.osgconnect.net
  ID      OWNER            SUBMITTED     RUN_TIME ST PRI SIZE CMD
  823.0   netid           8/21 09:46   0+00:00:06 R  0   0.0  short.sh
 1 jobs; 0 completed, 0 removed, 0 idle, 1 running, 0 held, 0 suspended
-
+</code></pre></div>
 You can also get status on a specific job cluster:
-
+<div class="highlighter-rouge"><pre class="highlight"><code>
 $ condor_q 823
 -- Submitter: login01.osgconnect.net : <128.135.158.173:43606> : login01.osgconnect.net
  ID      OWNER            SUBMITTED     RUN_TIME ST PRI SIZE CMD
  823.0   netid           8/21 09:46   0+00:00:10 R  0   0.0  short.sh
 1 jobs; 0 completed, 0 removed, 0 idle, 1 running, 0 held, 0 suspended
-
+</code></pre></div>
 Note the ST (state) column. Your job will be in the I state (idle) if it hasn't started yet. If it's currently scheduled and running, it will have state R (running). If it has completed already, it will not appear in condor_q.
-Check the job output
+# Check the job output
 
 Once your job has finished, you can look at the files that HTCondor has returned to the working directory. If everything was successful, it should have returned:
 
-    a log file from HTCondor for the job cluster: jog.log
-    an output file for each job's output: job.output
-    an error file for each job's errors: job.error
+    * a log file from HTCondor for the job cluster: jog.log
+    * an output file for each job's output: job.output
+    * an error file for each job's errors: job.error
 
 Read the output file. It should be something like this:
-
+<div class="highlighter-rouge"><pre class="highlight"><code>
 $ cat job.output
 Start time: Wed Aug 21 09:46:38 CDT 2013
 Job is running on node: ip-12.12.12.12
 Job running as user: uid=58704(osg) gid=58704(osg) groups=58704(osg)
 Job is running in directory: /var/lib/condor/execute/dir_2120
 Sleeping for 10 seconds...
-Et voila!
+</code></pre></div>
+
 
 The ip-NNN.NNN.NNN.NNN indicates that the job ran in the EC2 instance.
-Jobs across OSG and Amazon EC2
+# Jobs across Amazon EC2
 
 We will now edit the ec2-job.submit file, so that the requirements expression allows the job to go to either OSG or EC2. The new requirements line should read:
-
+<div class="highlighter-rouge"><pre class="highlight"><code>
 Requirements = regexp("ec2.internal", Machine) || (OSGVO_OS_STRING == "RHEL 6" && Arch == "X86_64")
-
+</code></pre></div>
 Let's also run a set of jobs. Change the queue line to read:
-
+<div class="highlighter-rouge"><pre class="highlight"><code>
 Queue 20
+</code></pre></div>
 
 The submit the job again.
-Where did jobs run?
+# Where did jobs run?
 
 When we start submitting many simultaneous jobs into the queue, it might be worth looking at where they run. To get that information, we'll use the condor_history command from quickstart tutorial.Change the job id (942) to the job id provided by the condor_submit command:
-
+<div class="highlighter-rouge"><pre class="highlight"><code>
 [netid@login01 log]$ condor_history -format '%s\n' LastRemoteHost 942 | cut -d@ -f2 | cut -d. -f2,3 | distribution --height=100
 Val          |Ct (Pct)     Histogram
 ec2.internal |456 (46.77%) +++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -193,9 +196,6 @@ t2.ucsd      |23 (2.36%)   +++
 phys.uconn   |12 (1.23%)   ++
 tusker.hcc   |10 (1.03%)   ++
 ...
+</code></pre></div>
 
 The distribution program reduces a list of hostnames to a set of hostnames with no duplication (much like sort | uniq -c), but additionally plots a distribution histogram on your terminal window. This is nice for seeing how Condor selected your execution endpoints.
-Key Points
-
-    OSG can schedule jobs to resources brought by the user
-
