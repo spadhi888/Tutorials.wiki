@@ -93,38 +93,37 @@ So far, so good! Let's look at a the submit file ec2-job.submit
 
 <div class="highlighter-rouge"><pre class="highlight"><code># The UNIVERSE defines an execution environment. You will almost always use VANILLA.
 Universe = vanilla
-
-# These are good base requirements for your jobs on OSG. It is specific on OS and
-# OS version, core cound and memory, and wants to use the software modules. 
-# This is the default recommended OSG requirements:
+#These are good base requirements for your jobs on OSG. It is specific on OS and
+#OS version, core cound and memory, and wants to use the software modules. 
+#This is the default recommended OSG requirements:
 #Requirements = OSGVO_OS_STRING == "RHEL 6" &amp;&amp; Arch == "X86_64" &amp;&amp;  HAS_MODULES == True
-# To make sure we are only running on EC2, use regex matching on the Machine attribute
+#To make sure we are only running on EC2, use regex matching on the Machine attribute
 Requirements = regexp("ec2.internal", Machine) 
 request_cpus = 1
 request_memory = 1 GB
 
-# EXECUTABLE is the program your job will run It's often useful
-# to create a shell script to "wrap" your actual work.
+#EXECUTABLE is the program your job will run It's often useful
+#to create a shell script to "wrap" your actual work.
 Executable = short.sh
 Arguments = 
 
-# ERROR and OUTPUT are the error and output channels from your job
-# that HTCondor returns from the remote host.
+#ERROR and OUTPUT are the error and output channels from your job
+#that HTCondor returns from the remote host.
 Error = job.$(Cluster).$(Process).error
 Output = job.$(Cluster).$(Process).output
 
-# The LOG file is where HTCondor places information about your
-# job's status, success, and resource consumption.
+#The LOG file is where HTCondor places information about your
+#job's status, success, and resource consumption.
 Log = job.log
 
-# Send the job to Held state on failure. 
+#Send the job to Held state on failure. 
 on_exit_hold = (ExitBySignal == True) || (ExitCode != 0)
 
-# Periodically retry the jobs every 1 hour, up to a maximum of 5 retries.
+#Periodically retry the jobs every 1 hour, up to a maximum of 5 retries.
 periodic_release =  (NumJobStarts &lt; 5) &amp;&amp; ((CurrentTime - EnteredCurrentStatus) &gt; 60*60)
 
-# QUEUE is the "start button" - it launches any jobs that have been
-# specified thus far.
+#QUEUE is the "start button" - it launches any jobs that have been
+#specified thus far.
 Queue 1
 </code></pre>
 </div>
