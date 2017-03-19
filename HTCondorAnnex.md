@@ -32,51 +32,38 @@ Default output format [None]: json
 
 To launch HTCondor workers on AWS, you’ll need to run the setup-annex script provided on training.osgconnect.net. This script requires the following three options:
 
-`--keypair : The name of the keypair installed into the root account of the Annex `
-
-`--vpc     : The Virtual Private Cloud to be used by HTCondor Annex`
-
-`--subnets : The subnetwork used in your VPC`
+<div class="highlighter-rouge"><pre class="highlight"><code>
+--keypair : The name of the keypair installed into the root account of the Annex 
+--vpc     : The Virtual Private Cloud to be used by HTCondor Annex
+--subnets : The subnetwork used in your VPC
+</code></pre></div>
 
 For example:
-
-`[osguser00@training ~]$ setup-annex --keypair lb-condor-test --vpc vpc-c4c27ca1 --subnets subnet-a4958b8c`
-
-`Using 'hnqcr3juafqfx7pg' as project ID.`
-
-`The stack will be named 'htcondor-annex-condor-grid-uchicago-edu-hnqcr3juafqfx7pg'.`
-
-`Checking to see if annex already exists... no.`
-
-`Checking VPC for suitability:`
-
-    `DNS resolution... enabled`
-
-    `DNS hostnames... enabled`
-
-`VPC is suitable.`
-
-`Creating private S3 bucket to store pool password... done.`
-
-`Uploading pool password file... done.`
-
-`Uploading config file... done.`
-
-`Starting annex (creating stack)... done.`
-
-`Waiting for annex to create autoscaling groups... currently 0....................... .......................... done.`
-
-`Splitting annex's desired size among 1 autoscaling groups... 1 done.`
-
-`Waiting for annex to become size 6... currently 0........... done.`
-
-`Waiting for count of annex instances in pool to become 5... done.`
+<div class="highlighter-rouge"><pre class="highlight"><code>
+[osguser00@training ~]$ setup-annex --keypair lb-condor-test --vpc vpc-c4c27ca1 --subnets subnet-a4958b8c
+Using 'hnqcr3juafqfx7pg' as project ID.
+The stack will be named 'htcondor-annex-condor-grid-uchicago-edu-hnqcr3juafqfx7pg'.
+Checking to see if annex already exists... no.
+Checking VPC for suitability:
+    DNS resolution... enabled
+    DNS hostnames... enabled
+VPC is suitable.
+Creating private S3 bucket to store pool password... done.
+Uploading pool password file... done.
+Uploading config file... done.
+Starting annex (creating stack)... done.
+Waiting for annex to create autoscaling groups... currently 0....................... .......................... done.
+Splitting annex's desired size among 1 autoscaling groups... 1 done.
+Waiting for annex to become size 6... currently 0........... done.
+Waiting for count of annex instances in pool to become 5... done.
+</code></pre></div>
 
 For purposes of the demo, the setup-annex helper script will create 1 worker node with a spot market bid of $0.30/hr. Each worker node has 4 cores and 7.5GB of RAM.
 # Running jobs on the EC2 instances
 
 Run the quickstart tutorial:
 
+<div class="highlighter-rouge"><pre class="highlight"><code>
 `$ tutorial annex`
 
 `$ cd tutorial-annex`
