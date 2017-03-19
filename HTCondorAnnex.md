@@ -2,30 +2,30 @@ Welcome to the Tutorials wiki!
 # condor_annex 
 ## Objectives
 
-*     Discover how to use condor_annex to bring resources from Amazon AWS
+* Discover how to use condor_annex to bring resources from Amazon AWS
 
 Please note that his is a technical preview. 
 # condor_annex
 
     * The condor_annex tool was first released last week, in HTCondor 8.7.0
-*     Labeled as “experimental” because the interface(s) might change
-*     First version has limited functionality and hence limited applicability
+    * Labeled as “experimental” because the interface(s) might change
+    *  First version has limited functionality and hence limited applicability
 
 Use cases
 
-    Deadlines
-    Capability - large memory, GPU, fast local storage, job policies
-    Capacity
+    * Deadlines
+    * Capability - large memory, GPU, fast local storage, job policies
+    * Capacity
 
-Setting up OSG Connect for AWS access
+# Setting up for AWS access
 
 Once you have created an annex user in the AWS IAM web interface, you will to run aws configure on the HTCondor submit host (training.osgconnect.net). When prompted, enter your AWS Access Key, AWS Secret Access Key from your saved credentials.csv file. You will also need to set the default region to us-east-1, and change the default output format type to json, as shown below:
 
-[osguser00@training ~]$ aws configure
-AWS Access Key ID [None]: ****************4FSQ
-AWS Secret Access Key [None]: ****************RbV6
-Default region name [None]: us-east-1
-Default output format [None]: json
+`[osguser00@training ~]$ aws configure`
+`AWS Access Key ID [None]: ****************4FSQ`
+`AWS Secret Access Key [None]: ****************RbV6`
+`Default region name [None]: us-east-1`
+`Default output format [None]: json`
 
 setup-annex
 
