@@ -40,6 +40,7 @@ To launch HTCondor workers on AWS, you’ll need to run the setup-annex script p
 </code></pre></div>
 
 For example:
+
 <div class="highlighter-rouge"><pre class="highlight"><code>
 [osguser00@training ~]$ setup-annex --keypair lb-condor-test --vpc vpc-c4c27ca1 --subnets subnet-a4958b8c
 Using 'hnqcr3juafqfx7pg' as project ID.
@@ -60,6 +61,7 @@ Waiting for count of annex instances in pool to become 5... done.
 </code></pre></div>
 
 For purposes of the demo, the setup-annex helper script will create 1 worker node with a spot market bid of $0.30/hr. Each worker node has 4 cores and 7.5GB of RAM.
+
 # Running jobs on the EC2 instances
 
 Run the quickstart tutorial:
@@ -68,6 +70,7 @@ Run the quickstart tutorial:
 $ tutorial annex
 $ cd tutorial-annex
 </code></pre></div>
+
 # Tutorial jobs
 
 Inside the tutorial directory you will find a sample executable:
