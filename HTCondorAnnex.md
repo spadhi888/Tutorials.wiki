@@ -90,7 +90,9 @@ echo "Science complete!"
 # HTCondor submit file
 
 So far, so good! Let's look at a the submit file ec2-job.submit
+
 <div class="highlighter-rouge"><pre class="highlight"><code>
+
 # The UNIVERSE defines an execution environment. You will almost always use VANILLA.
 Universe = vanilla
 
@@ -126,7 +128,9 @@ periodic_release =  (NumJobStarts < 5) && ((CurrentTime - EnteredCurrentStatus) 
 # QUEUE is the "start button" - it launches any jobs that have been
 # specified thus far.
 Queue 1
+
 </code></pre></div>
+
 # Submit the job
 
 Submit the job using condor_submit:
@@ -159,9 +163,9 @@ Note the ST (state) column. Your job will be in the I state (idle) if it hasn't 
 
 Once your job has finished, you can look at the files that HTCondor has returned to the working directory. If everything was successful, it should have returned:
 
-    * a log file from HTCondor for the job cluster: jog.log
-    * an output file for each job's output: job.output
-    * an error file for each job's errors: job.error
+*     a log file from HTCondor for the job cluster: jog.log
+*     an output file for each job's output: job.output
+*     an error file for each job's errors: job.error
 
 Read the output file. It should be something like this:
 <div class="highlighter-rouge"><pre class="highlight"><code>
