@@ -1,16 +1,15 @@
 Welcome to the Tutorials wiki!
+# condor_annex 
+## Objectives
 
-condor_annex on OSG Connect
-Objectives
+*     Discover how to use condor_annex to bring resources from Amazon AWS
 
-    Discover how to use condor_annex to bring resources from Amazon AWS
+Please note that his is a technical preview. 
+# condor_annex
 
-Please note that his is a technical preview. We expect features and interface to change rapidly, and if you have feedback, please sent it to user-support@opensciencegrid.org
-condor_annex
-
-    The condor_annex tool was first released last week, in HTCondor 8.7.0
-    Labeled as “experimental” because the interface(s) might change
-    First version has limited functionality and hence limited applicability
+    * The condor_annex tool was first released last week, in HTCondor 8.7.0
+*     Labeled as “experimental” because the interface(s) might change
+*     First version has limited functionality and hence limited applicability
 
 Use cases
 
