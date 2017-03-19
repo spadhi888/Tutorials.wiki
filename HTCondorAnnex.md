@@ -162,9 +162,9 @@ Note the ST (state) column. Your job will be in the I state (idle) if it hasn't 
 
 Once your job has finished, you can look at the files that HTCondor has returned to the working directory. If everything was successful, it should have returned:
 
-*     a log file from HTCondor for the job cluster: jog.log
-*     an output file for each job's output: job.output
-*     an error file for each job's errors: job.error
+* a log file from HTCondor for the job cluster: jog.log
+* an output file for each job's output: job.output
+* an error file for each job's errors: job.error
 
 Read the output file. It should be something like this:
 <div class="highlighter-rouge"><pre class="highlight"><code>
