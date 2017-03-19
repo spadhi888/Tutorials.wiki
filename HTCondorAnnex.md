@@ -28,6 +28,7 @@ AWS Secret Access Key [None]: ****************RbV6
 Default region name [None]: us-east-1
 Default output format [None]: json
 </code></pre></div>
+
 # setup-annex
 
 To launch HTCondor workers on AWS, you’ll need to run the setup-annex script provided on training.osgconnect.net. This script requires the following three options:
