@@ -20,13 +20,14 @@ Use cases
 # Setting up for AWS access
 
 Once you have created an annex user in the AWS IAM web interface, you will to run aws configure on the HTCondor submit host (training.osgconnect.net). When prompted, enter your AWS Access Key, AWS Secret Access Key from your saved credentials.csv file. You will also need to set the default region to us-east-1, and change the default output format type to json, as shown below:
-<code>
+
+<div class="highlighter-rouge"><pre class="highlight"><code>
 [osguser00@training ~]$ aws configure
 AWS Access Key ID [None]: ****************4FSQ
 AWS Secret Access Key [None]: ****************RbV6
 Default region name [None]: us-east-1
 Default output format [None]: json
-<\code>
+</code></pre></div>
 # setup-annex
 
 To launch HTCondor workers on AWS, you’ll need to run the setup-annex script provided on training.osgconnect.net. This script requires the following three options:
