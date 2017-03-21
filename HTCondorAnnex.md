@@ -9,13 +9,6 @@ Please note that his is a technical preview.
 
     * The condor_annex tool was first released last week, in HTCondor 8.7.0
     * Labeled as “experimental” because the interface(s) might change
-    * First version has limited functionality and hence limited applicability
-
-Use cases
-
-    * Deadlines
-    * Capability - large memory, GPU, fast local storage, job policies
-    * Capacity
 
 Before using condor_annex for the first time, you'll have to do three things:
 
