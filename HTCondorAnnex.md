@@ -278,16 +278,10 @@ For purposes of the demo, the setup-annex helper script will create 1 worker nod
 
 # Running jobs on the EC2 instances
 
-Run the quickstart tutorial:
-
-<div class="highlighter-rouge"><pre class="highlight"><code>
-$ tutorial annex
-$ cd tutorial-annex
-</code></pre></div>
+Run the tutorial:
 
 # Tutorial jobs
 
-Inside the tutorial directory you will find a sample executable:
 <div class="highlighter-rouge"><pre class="highlight"><code>
  #!/bin/bash
  # short.sh: a short discovery job
