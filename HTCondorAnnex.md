@@ -2,7 +2,7 @@ Welcome to the Tutorials wiki!
 # condor_annex 
 ## Objectives
 
-* Discover how to use condor_annex to bring resources from Amazon AWS
+* How to use condor_annex to bring resources from Amazon AWS
 
 Please note that his is a technical preview. 
 # condor_annex
@@ -16,6 +16,19 @@ Use cases
     * Deadlines
     * Capability - large memory, GPU, fast local storage, job policies
     * Capacity
+
+Before using condor_annex for the first time, you'll have to do three things:
+
+*     install a personal Condor
+*     prepare your AWS account
+*     configure condor_annex 
+
+# Install a personal Condor
+We recommend that you install a personal condor to make use of condor_annex; it's simpler to configure that way.
+
+These instructions assume that it's OK to create a directory named condor-8.7.0 in your home directory; adjust accordingly if you want to install HTCondor somewhere else. 
+
+
 
 # Setting up for AWS access
 
