@@ -20,7 +20,7 @@ We recommend that you install a personal condor to make use of condor_annex; it'
 
 These instructions assume you can create a directory named condor-8.7.9 in your home directory; adjust accordingly if you want to install HTCondor somewhere else. If HTCondor is already installed, you can skip this step.
 
-Download 8.7.9 release from the "tarballs" section that matches your Linux version from [here](https://researfch.cs.wisc.edu/htcondor/downloads/). If you don't know your Linux version, ask your system administrator. For Ubuntu 16.04.5, we use condor-8.7.9-x86_64_Ubuntu16-stripped.tar.gz.
+Download 8.7.9 release from the "tarballs" section that matches your Linux version from [here](https://research.cs.wisc.edu/htcondor/downloads/). If you don't know your Linux version, ask your system administrator. For Ubuntu 16.04.5, we use condor-8.7.9-x86_64_Ubuntu16-stripped.tar.gz.
 
 <div class="highlighter-rouge"><pre class="highlight"><code>
 $ cat /etc/issue
