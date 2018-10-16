@@ -1,4 +1,4 @@
-These tutorials will show how to create a HTCondor based Computing Cluster that elastically expand to Amazon Web Services (AWS) for batch processing. Details of HTCondor can be found [here](http://research.cs.wisc.edu/htcondor/manual/v8.7/index.html)
+These tutorials will show how to create a HTCondor based Computing Cluster that elastically expand to Amazon Web Services (AWS) for batch processing. Details of HTCondor can be found [here](http://research.cs.wisc.edu/htcondor/manual/v8.7/index.html). See also [HTCondor Quick Start Guide](https://research.cs.wisc.edu/htcondor/manual/quickstart.html)
 
 # Objectives
 
