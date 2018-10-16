@@ -20,67 +20,91 @@ We recommend that you install a personal condor to make use of condor_annex; it'
 
 These instructions assume you can create a directory named condor-8.7.9 in your home directory; adjust accordingly if you want to install HTCondor somewhere else. If HTCondor is already installed, you can skip this step.
 
-Download 8.7.9 release from the "tarballs" section that matches your Linux version from [here](https://research.cs.wisc.edu/htcondor/downloads/) (If you don't know your Linux version, ask your system administrator.) These instructions assume that the file you downloaded is located in your home directory on the Linux machine, so copy it there if necessary. 
+Download 8.7.9 release from the "tarballs" section that matches your Linux version from [here](https://researfch.cs.wisc.edu/htcondor/downloads/). If you don't know your Linux version, ask your system administrator. For Ubuntu 16.04.5, we use condor-8.7.9-x86_64_Ubuntu16-stripped.tar.gz.
 
 <div class="highlighter-rouge"><pre class="highlight"><code>
-$ mkdir ~/condor-8.7.0; cd ~/condor-8.7.0; mkdir local
-$ tar -z -x -f ~/condor-8.7.0-*-stripped.tar.gz
-$ ./condor-8.7.0-*-stripped/condor_install --local-dir `pwd`/local --make-personal-condor
+$ cat /etc/issue
+Ubuntu 16.04.5 LTS \n \l
+$ ls -ltr condor-8.7.9-x86_64_Ubuntu16-stripped.tar.gz 
+-rw-rw-r-- 1 spadhi spadhi 23635992 Oct 15 20:34 condor-8.7.9-x86_64_Ubuntu16-stripped.tar.gz
+$ mkdir ~/condor-8.7.9; cd ~/condor-8.7.9; mkdir local
+$ tar -z -x -f ~/condor-8.7.9-*-stripped.tar.gz
+$ ./condor-8.7.9-*-stripped/condor_install --local-dir `pwd`/local --make-personal-condor
 $ . ./condor.sh
 $ condor_master
 </code></pre></div>
 
-# Test the setup
+### Test the HTCondor setup
 <div class="highlighter-rouge"><pre class="highlight"><code>
 $ condor_q
-- Schedd: submit-3.batlab.org : <127.0.0.1:12815?... @ 02/03/17 13:57:35
-OWNER    BATCH_NAME         SUBMITTED   DONE   RUN    IDLE  TOTAL JOB_IDS
 
-0 jobs; 0 completed, 0 removed, 0 idle, 0 running, 0 held, 0 suspended
+-- Schedd: spadhi-yoga : <127.0.0.1:40660?... @ 10/15/18 20:38:27
+OWNER BATCH_NAME      SUBMITTED   DONE   RUN    IDLE   HOLD  TOTAL JOB_IDS
+
+Total for query: 0 jobs; 0 completed, 0 removed, 0 idle, 0 running, 0 held, 0 suspended 
+Total for all users: 0 jobs; 0 completed, 0 removed, 0 idle, 0 running, 0 held, 0 suspended
+
 $ condor_status -any
-MyType             TargetType         Name
+MyType             TargetType         Name                                     
 
-Negotiator         None               NEGOTIATOR
-Collector          None               Personal Condor at 127.0.0.1@submit-3.bat
-Machine            Job                slot1@submit-3.batlab.org
-Machine            Job                slot2@submit-3.batlab.org
-Machine            Job                slot3@submit-3.batlab.org
-Machine            Job                slot4@submit-3.batlab.org
-Machine            Job                slot5@submit-3.batlab.org
-Machine            Job                slot6@submit-3.batlab.org
-Machine            Job                slot7@submit-3.batlab.org
+Collector          None               Personal Condor at 127.0.0.1@spadhi-yoga 
+Machine            Job                slot1@spadhi-yoga                        
+Machine            Job                slot2@spadhi-yoga                        
+Machine            Job                slot3@spadhi-yoga                        
+Machine            Job                slot4@spadhi-yoga                        
+Scheduler          None               spadhi-yoga                              
+DaemonMaster       None               spadhi-yoga                              
+Negotiator         None               spadhi-yoga                              
+Accounting         none               <none>                             
+
 </code></pre></div>
 
-You should also try to submit a job; create the following file 
+We should also try to submit a job; create the following file 
 
 <div class="highlighter-rouge"><pre class="highlight"><code>
-$ cat /condor-annex/sleep.submit
+$ cat sleep.submit
 
 executable = /bin/sleep
-arguments = 600
+arguments = 500
 queue
 
-$ condor_submit ~/condor-annex/sleep.submit
+$ condor_submit sleep.submit
 Submitting job(s).
 1 job(s) submitted to cluster 1.
+
 $ condor_reschedule
 $ condor_q
 
 
--- Schedd: submit-3.batlab.org : <127.0.0.1:12815?... @ 02/03/17 13:57:35
-OWNER    BATCH_NAME         SUBMITTED   DONE   RUN    IDLE  TOTAL JOB_IDS
-annex_user CMD: /bin/sleep   2/3  13:56      _      1      _      1 3.0
+-- Schedd: spadhi-yoga : <127.0.0.1:40660?... @ 10/15/18 20:45:25
+OWNER  BATCH_NAME    SUBMITTED   DONE   RUN    IDLE  TOTAL JOB_IDS
+spadhi ID: 1       10/15 20:44      _      1      _      1 1.0
 
-1 jobs; 0 completed, 0 removed, 0 idle, 1 running, 0 held, 0 suspended
+Total for query: 1 jobs; 0 completed, 0 removed, 0 idle, 1 running, 0 held, 0 suspended 
+Total for all users: 1 jobs; 0 completed, 0 removed, 0 idle, 1 running, 0 held, 0 suspended
+
+$ condor_status
+Name              OpSys      Arch   State     Activity LoadAv Mem   ActvtyTime
+
+slot1@spadhi-yoga LINUX      X86_64 Claimed   Busy      0.000 3978  0+00:00:03
+slot2@spadhi-yoga LINUX      X86_64 Unclaimed Idle      0.000 3978  0+00:05:03
+slot3@spadhi-yoga LINUX      X86_64 Unclaimed Idle      0.000 3978  0+00:05:03
+slot4@spadhi-yoga LINUX      X86_64 Unclaimed Idle      0.000 3978  0+00:05:03
+
+               Total Owner Claimed Unclaimed Matched Preempting Backfill  Drain
+
+  X86_64/LINUX     4     0       1         3       0          0        0      0
+
+         Total     4     0       1         3       0          0        0      0
+
 </code></pre></div>
 
-# Configure public interface
+### Configure public interface
 
-The default personal Condor uses the "loopback" interface, which basically just means it won't talk to anyone other than itself. For condor_annex to work, your personal condor needs to use the Linux machine's public interface. In most cases, that's as simple as adding the following lines to ~/condor-8.7.0/local/condor_config.local. 
-
+The default personal Condor uses the "loopback" interface, which means it won't talk to anyone other than itself. For condor_annex to work, the personal condor needs to use the Linux machine's public interface. In most cases, that's as simple as adding the following lines to ~/condor-8.7.9/local/condor_config.local. 
 
 <div class="highlighter-rouge"><pre class="highlight"><code>
-$ cat ~/condor-8.7.0/local/condor_config.local
+$ cat   ~/condor-8.7.9/local/condor_config.local
 
 NETWORK_INTERFACE = *
 CONDOR_HOST = $(FULL_HOSTNAME)
@@ -92,14 +116,17 @@ $ condor_restart
 Sent "Restart" command to local master
 </code></pre></div>
 
-# Configure a pool password
+### Configure a pool password
 
-In this section, you'll configure your personal Condor to use a pool password. This is a simple but effective method of securing Condor's communications to AWS.
+In this section, we'll configure your personal Condor to use a pool password. This is a simple but effective method of securing Condor's communications to AWS.
 
-Add the following lines to ~/condor-8.7.0/local/condor_config.local. 
+Add the following lines to ~/condor-8.7.9/local/condor_config.local. 
 
 <div class="highlighter-rouge"><pre class="highlight"><code>
-$ cat ~/condor-8.7.0/local/condor_config.local
+$ cat   ~/condor-8.7.9/local/condor_config.local
+
+NETWORK_INTERFACE = *
+CONDOR_HOST = $(FULL_HOSTNAME)
 
 SEC_PASSWORD_FILE = $(LOCAL_DIR)/condor_pool_password
 SEC_DAEMON_INTEGRITY = REQUIRED
@@ -118,22 +145,22 @@ $ condor_store_cred -c add -f `condor_config_val SEC_PASSWORD_FILE`
 Enter password:
 </code></pre></div>
 
-# Tell HTCondor about the open port
+### Tell HTCondor about the open port
 
-By default, HTCondor will use port 9618. If the Linux machine doesn't already have HTCondor installed, and the admin is willing to open that port, then you don't have to do anything. Otherwise, you'll need to add a line like the following to ~/condor-8.7.0/local/condor_config.local, replacing '9618' with whatever port the administrator opened for you.
+By default, HTCondor will use port 9618. If the Linux machine doesn't already have HTCondor installed, and the admin is willing to open that port, then you don't have to do anything. Otherwise, you'll need to add a line like the following to ~/condor-8.7.9/local/condor_config.local, replacing '9618' with whatever port the administrator opened for you.
 
 <div class="highlighter-rouge"><pre class="highlight"><code>
-~/condor-8.7.0/local/condor_config.local
+~/condor-8.7.9/local/condor_config.local
 COLLECTOR_HOST = $(FULL_HOSTNAME):9618
 </code></pre></div>
 
-# Activate the new configuration
+### Activate the new configuration
 
 <div class="highlighter-rouge"><pre class="highlight"><code>
 $ condor_restart
 </code></pre></div>
 
-# Prepare your AWS account
+## Prepare your AWS account
 
 The current version of condor_annex still needs a little help from you to do its job. There are five pieces that need to be placed in the cloud; we provide three of the pieces, but you need to put them in place for us. (AWS will create the other two for you when you ask.) Instructions for each of these pieces follows; don't worry if you don't know what any of them mean or do -- the instructions will explain what you need to know.
 
