@@ -1,25 +1,27 @@
-Welcome to the Tutorials wiki!
-# condor_annex 
-## Objectives
+These tutorials will show how to create a HTCondor based Computing Cluster that elastically expand to Amazon Web Services (AWS) for batch processing. Details of HTCondor can be found [elsewhere](http://research.cs.wisc.edu/htcondor/manual/v8.7/index.html)
 
-* How to use condor_annex to bring resources from Amazon AWS
+# Objectives
 
-Please note that his is a technical preview. 
-# condor_annex
+* Tutorial I: Launch an on-prem HTCondor cluster to bring resources from Amazon EC2 instances.
+  * Submit jobs that are queued by the HTCondor scheduler (schedd) and executed on the worker nodes in Amazon EC2
+  * Integrate AWS Monitoring, Logging and other services to the HTCondor Cluster
 
-    * The condor_annex tool was first released last week, in HTCondor 8.7.0
-    * Labeled as “experimental” because the interface(s) might change
+* Tutorial II: Launch a HTCondor cluster on AWS to bring resources frpm on-prem as well as Amazon EC2 instances.
 
-Before using condor_annex for the first time, you'll have to do three things:
+# HTCondor Cluster Architecture
 
-    * install a personal Condor
-    * prepare your AWS account
-    * configure condor_annex 
 
-# Install a personal Condor
+Before using HTCondor bursting methods (condor_annex) to use AWS for the first time, we'll have to do three things:
+
+* Install a personal Condor
+* Prepare your AWS account
+* Configure condor_annex 
+
+## Install a personal Condor
+
 We recommend that you install a personal condor to make use of condor_annex; it's simpler to configure that way.
 
-These instructions assume that it's OK to create a directory named condor-8.7.0 in your home directory; adjust accordingly if you want to install HTCondor somewhere else. 
+These instructions assume you can create a directory named condor-8.7.4 in your home directory; adjust accordingly if you want to install HTCondor somewhere else. 
 
 Start by downloading the 8.7.0 release from the "tarballs" section that matches your Linux version. (If you don't know your Linux version, ask your system administrator.) These instructions assume that the file you downloaded is located in your home directory on the Linux machine, so copy it there if necessary. 
 
