@@ -6,7 +6,7 @@ These tutorials will show how to create a HTCondor based Computing Cluster that 
   * Submit jobs that are queued by the HTCondor scheduler (schedd) and executed on the worker nodes in Amazon EC2
   * Integrate AWS Monitoring, Logging and other services to the HTCondor Cluster
 
-* Tutorial II: Launch a HTCondor cluster on AWS to bring resources frpm on-prem as well as Amazon EC2 instances.
+* Tutorial II: Launch a HTCondor cluster on AWS to bring resources from on-prem as well as Amazon EC2 instances.
 
 Before using HTCondor bursting methods (condor_annex) to use AWS for the first time, we'll have to do three things:
 
