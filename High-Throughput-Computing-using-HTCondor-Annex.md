@@ -1,4 +1,4 @@
-These tutorials will show how to create a HTCondor based Computing Cluster that elastically expand to Amazon Web Services (AWS) for batch processing. Details of HTCondor can be found [elsewhere](http://research.cs.wisc.edu/htcondor/manual/v8.7/index.html)
+These tutorials will show how to create a HTCondor based Computing Cluster that elastically expand to Amazon Web Services (AWS) for batch processing. Details of HTCondor can be found [here](http://research.cs.wisc.edu/htcondor/manual/v8.7/index.html)
 
 # Objectives
 
@@ -8,22 +8,19 @@ These tutorials will show how to create a HTCondor based Computing Cluster that 
 
 * Tutorial II: Launch a HTCondor cluster on AWS to bring resources frpm on-prem as well as Amazon EC2 instances.
 
-# HTCondor Cluster Architecture
-
-
 Before using HTCondor bursting methods (condor_annex) to use AWS for the first time, we'll have to do three things:
 
-* Install a personal Condor
-* Prepare your AWS account
-* Configure condor_annex 
+  * Install a personal Condor
+  * Prepare your AWS account
+  * Configure condor_annex 
 
-## Install a personal Condor
+## Install a Personal Condor
 
-We recommend that you install a personal condor to make use of condor_annex; it's simpler to configure that way.
+We recommend that you install a personal condor to make use of condor_annex; it's simpler to configure.
 
-These instructions assume you can create a directory named condor-8.7.4 in your home directory; adjust accordingly if you want to install HTCondor somewhere else. 
+These instructions assume you can create a directory named condor-8.7.9 in your home directory; adjust accordingly if you want to install HTCondor somewhere else. If HTCondor is already installed, you can skip this step.
 
-Start by downloading the 8.7.0 release from the "tarballs" section that matches your Linux version. (If you don't know your Linux version, ask your system administrator.) These instructions assume that the file you downloaded is located in your home directory on the Linux machine, so copy it there if necessary. 
+Download 8.7.9 release from the "tarballs" section that matches your Linux version from [here](https://research.cs.wisc.edu/htcondor/downloads/) (If you don't know your Linux version, ask your system administrator.) These instructions assume that the file you downloaded is located in your home directory on the Linux machine, so copy it there if necessary. 
 
 <div class="highlighter-rouge"><pre class="highlight"><code>
 $ mkdir ~/condor-8.7.0; cd ~/condor-8.7.0; mkdir local
