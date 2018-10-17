@@ -354,6 +354,7 @@ slot2@ip-172-31-48-84.ec2.internal LINUX      X86_64 Unclaimed Idle          0.
          Total     2     0       0         2       0          0        0      0
 
 
+</code></pre></div>
 
 You can also get a report about the instances which have not joined your pool: 
 
