@@ -112,8 +112,8 @@ $ cat   ~/condor-8.7.9/local/condor_config.local
 
 NETWORK_INTERFACE = *
 CONDOR_HOST = $(FULL_HOSTNAME)
-# CONDOR_HOST = ec2-35-169-107-32.compute-1.amazonaws.com
-# CONDOR_HOST should be the public host name of your machine
+`# CONDOR_HOST = ec2-35-169-107-32.compute-1.amazonaws.com`
+`# CONDOR_HOST should be the public host name of your machine`
 </code></pre></div>
 
 Restart HTCondor to force the changes to take effect: 
