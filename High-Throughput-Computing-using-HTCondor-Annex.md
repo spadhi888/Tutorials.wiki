@@ -160,7 +160,7 @@ COLLECTOR_HOST = $(CONDOR_HOST):9618
 
 </code></pre></div>
 
-### Activate the new configuration
+## Activate the new configuration
 
 <div class="highlighter-rouge"><pre class="highlight"><code>
 $ condor_restart
@@ -169,7 +169,7 @@ $ condor_restart
 ## Prepare your AWS account
 The condor_annex tool includes a -setup command which will prepare your AWS account. 
 
-### Obtaining an Access Key
+## Obtaining an Access Key
 In order to use AWS, condor_annex needs a pair of security tokens (like a user name and password). Like a user name, the "access key" is (more or less) public information; the corresponding "secret key" is like a password and must be kept a secret
 
 Create those two files now; we'll tell you how to fill them in shortly. By convention, these files exist in your ~/.condor directory, which is where condor_annex -setup will store the rest of the data it needs. 
@@ -183,7 +183,7 @@ $ chmod 600 publicKeyFile privateKeyFile
 
 For condor_annex to use, go to the [IAM console](https://console.aws.amazon.com/iam). The following instructions assume you are logged in as a user with the privilege to create new users.
 
-#### Obtain a security token from AWS IAM
+## Obtain a security token from AWS IAM
  
 * Click the "Add User" button. 
 * Enter name in the User name box; "annex-user" is ok. 
@@ -242,7 +242,7 @@ Annex started.  Its identity with the cloud provider is 'MyFirstAnnex_f3eafb12-9
 Check Amazon [EC2 Dashboard](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Home:) to see a new instance or do
 
 <div class="highlighter-rouge"><pre class="highlight"><code>
-$$ condor_status
+$ condor_status
 Name                                OpSys      Arch   State     Activity LoadAv Mem   ActvtyTime
 
 slot1@ip-172-31-16-181.ec2.internal LINUX      X86_64 Unclaimed Idle      0.000 3992  0+00:00:03
