@@ -256,9 +256,10 @@ slot2@ip-172-31-66-71.ec2.internal  LINUX      X86_64 Unclaimed Idle      0.000 
 
          Total     4     0       0         4       0          0        0      0
 
+-duration 8
+</code></pre></div>
+These instance will automatically terminate if unused after 0.25 hours. To change this use `-duration X` flag, where X in hours. For others options see: 
 
-
-For options use:
 <div class="highlighter-rouge"><pre class="highlight"><code>
 $ condor_annex -help
 To create an annex:
@@ -329,6 +330,7 @@ condor_annex [-aws-region <region>] -annex[-name] <annex-name> -duration <lease 
 </code></pre></div>
 
 ### Monitor your Annex
+
 <div class="highlighter-rouge"><pre class="highlight"><code>
 $ condor_annex status
 Name                               OpSys      Arch   State     Activity     Loa
