@@ -387,7 +387,12 @@ Sent "Kill-Daemon" command for "master" to master ip-111-48-85-13.ec2.internal
 ## Annex using Spot Fleet
 condor_annex can make use of AWS' Spot Fleet to help reduce the cost of your instances. Consult the [manual]( http://research.cs.wisc.edu/htcondor/manual/v8.7.1/6_2HTCondor_Annex.html#SECTION00723100000000000000) for more information
 
+## Additional: Cleanup condor annex setup
 
+There is not yet a way to automatically cleanup the setup, but it won't cost you anything extra to leave your account setup for condor_annex indefinitely. If, however, you want to cleanup the full annex, do the following
+
+* Delete [CloudFormation console entires](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks?filter=active) begin with 'HTCondorAnnex-'. 
+* Go to the [key pair console](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#KeyPairs:sort=keyName) and delete the 'HTCondorAnnex-KeyPair' key. Also, remove the private key was stored in `~/.condor/HTCondorAnnex-KeyPair.pem`
 
 
 ## Additional: Create a security group
