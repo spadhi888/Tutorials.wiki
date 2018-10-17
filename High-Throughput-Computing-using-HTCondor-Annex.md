@@ -20,13 +20,9 @@ We recommend that you install a personal condor to make use of condor_annex; it'
 
 These instructions assume you can create a directory named condor-8.7.9 in your home directory; adjust accordingly if you want to install HTCondor somewhere else. If HTCondor is already installed, you can skip this step.
 
-Download 8.7.9 release from the "tarballs" section that matches your Linux version from [here](https://research.cs.wisc.edu/htcondor/downloads/). If you don't know your Linux version, ask your system administrator. For Ubuntu 16.04.5, we use condor-8.7.9-x86_64_Ubuntu16-stripped.tar.gz.
+Download 8.7.9 release from the "tarballs" section that matches your Linux version from [here](https://research.cs.wisc.edu/htcondor/downloads/). If you don't know your Linux version, ask your system administrator. For example: Ubuntu 16.04.5, we use condor-8.7.9-x86_64_Ubuntu16-stripped.tar.gz; Red Hat 7, we use condor-8.7.9-x86_64_RedHat7-stripped.tar.gz, etc.
 
 <div class="highlighter-rouge"><pre class="highlight"><code>
-$ cat /etc/issue
-Ubuntu 14.04.5 LTS \n \l 
-$ ls -ltr condor-8.7.9-x86_64_Ubuntu14-stripped.tar.gz 
--rw-rw-r-- 1 spadhi spadhi 34567752 Oct 16 01:54 condor-8.7.9-x86_64_Ubuntu14-stripped.tar.gz
 $ mkdir ~/condor-8.7.9; cd ~/condor-8.7.9; mkdir local
 $ tar -z -x -f ~/condor-8.7.9-*-stripped.tar.gz
 $ ./condor-8.7.9-*-stripped/condor_install --local-dir `pwd`/local --make-personal-condor
@@ -39,33 +35,33 @@ $ condor_master
 $ condor_q
 
 
--- Schedd: ip-172-31-19-204.ec2.internal : <127.0.0.1:59748?... @ 10/16/18 02:05:24
+-- Schedd: ip-172-31-66-71.ec2.internal : <172.31.66.71:9618?... @ 10/17/18 18:42:59
 OWNER BATCH_NAME      SUBMITTED   DONE   RUN    IDLE   HOLD  TOTAL JOB_IDS
 
 Total for query: 0 jobs; 0 completed, 0 removed, 0 idle, 0 running, 0 held, 0 suspended 
 Total for all users: 0 jobs; 0 completed, 0 removed, 0 idle, 0 running, 0 held, 0 suspended
 
 $ condor_status
-Name                          OpSys      Arch   State     Activity LoadAv Mem   ActvtyTime
+Name                               OpSys      Arch   State     Activity LoadAv Mem   ActvtyTime
 
-ip-172-31-19-204.ec2.internal LINUX      X86_64 Unclaimed Idle      0.000  992  0+00:00:03
+slot1@ip-172-31-66-71.ec2.internal LINUX      X86_64 Unclaimed Idle      0.000 3763  0+00:00:03
+slot2@ip-172-31-66-71.ec2.internal LINUX      X86_64 Unclaimed Idle      0.000 3763  0+00:00:03
 
                Total Owner Claimed Unclaimed Matched Preempting Backfill  Drain
 
-  X86_64/LINUX     1     0       0         1       0          0        0      0
+  X86_64/LINUX     2     0       0         2       0          0        0      0
 
-         Total     1     0       0         1       0          0        0      0
-
+         Total     2     0       0         2       0          0        0      0
 
 $ condor_status -any
-MyType             TargetType         Name                                                      
-
-Collector          None               Personal Condor at 127.0.0.1@ip-172-31-19                 
-Machine            Job                ip-172-31-19-204.ec2.internal                             
-Scheduler          None               ip-172-31-19-204.ec2.internal                             
-DaemonMaster       None               ip-172-31-19-204.ec2.internal                             
-Negotiator         None               ip-172-31-19-204.ec2.internal                             
-Accounting         none               <none>                                                            
+MyType             TargetType         Name                                                                                     
+                                         
+Collector          None               Personal Condor at ec2-35-169-107-32.comp                                                
+Scheduler          None               ip-172-31-66-71.ec2.internal                                                             
+DaemonMaster       None               ip-172-31-66-71.ec2.internal                                                             
+Negotiator         None               ip-172-31-66-71.ec2.internal                                                             
+Machine            Job                slot1@ip-172-31-66-71.ec2.internal                                                       
+Machine            Job                slot2@ip-172-31-66-71.ec2.internal               
 
 </code></pre></div>
 
@@ -94,15 +90,16 @@ Total for query: 1 jobs; 0 completed, 0 removed, 0 idle, 1 running, 0 held, 0 su
 Total for all users: 1 jobs; 0 completed, 0 removed, 0 idle, 1 running, 0 held, 0 suspended
 
 $ condor_status
-Name                          OpSys      Arch   State     Activity LoadAv Mem   ActvtyTime
+Name                               OpSys      Arch   State     Activity LoadAv Mem   ActvtyTime
 
-ip-172-31-19-204.ec2.internal LINUX      X86_64 Claimed   Busy      0.000  992  0+00:00:03
+slot1@ip-172-31-66-71.ec2.internal LINUX      X86_64 Unclaimed Idle      0.000 3763  0+00:00:03
+slot2@ip-172-31-66-71.ec2.internal LINUX      X86_64 Unclaimed Idle      0.000 3763  0+00:00:03
 
                Total Owner Claimed Unclaimed Matched Preempting Backfill  Drain
 
-  X86_64/LINUX     1     0       1         0       0          0        0      0
+  X86_64/LINUX     2     0       0         2       0          0        0      0
 
-         Total     1     0       1         0       0          0        0      0
+         Total     2     0       0         2       0          0        0      0
 
 </code></pre></div>
 
@@ -115,6 +112,8 @@ $ cat   ~/condor-8.7.9/local/condor_config.local
 
 NETWORK_INTERFACE = *
 CONDOR_HOST = $(FULL_HOSTNAME)
+# CONDOR_HOST = ec2-35-169-107-32.compute-1.amazonaws.com
+# CONDOR_HOST should be the public host name of your machine
 </code></pre></div>
 
 Restart HTCondor to force the changes to take effect: 
@@ -132,8 +131,6 @@ Add the following lines to ~/condor-8.7.9/local/condor_config.local.
 <div class="highlighter-rouge"><pre class="highlight"><code>
 $ cat  ~/condor-8.7.9/local/condor_config.local
 
-NETWORK_INTERFACE = *
-CONDOR_HOST = $(FULL_HOSTNAME)
 
 SEC_PASSWORD_FILE = $(LOCAL_DIR)/condor_pool_password
 SEC_DAEMON_INTEGRITY = REQUIRED
@@ -157,8 +154,10 @@ Enter password:
 By default, HTCondor will use port 9618. If the Linux machine doesn't already have HTCondor installed, and the admin is willing to open that port, then you don't have to do anything. Otherwise, you'll need to add a line like the following to ~/condor-8.7.9/local/condor_config.local, replacing '9618' with whatever port the administrator opened for you.
 
 <div class="highlighter-rouge"><pre class="highlight"><code>
-~/condor-8.7.9/local/condor_config.local
-COLLECTOR_HOST = $(FULL_HOSTNAME):9618
+cat ~/condor-8.7.9/local/condor_config.local
+
+COLLECTOR_HOST = $(CONDOR_HOST):9618
+
 </code></pre></div>
 
 ### Activate the new configuration
@@ -237,9 +236,27 @@ $ condor_annex -count 1 -annex-name MyFirstAnnex
 Will request 1 m4.large on-demand instance for 0.83 hours.  Each instance will terminate after being idle for 0.25 hours.
 Is that OK?  (Type 'yes' or 'no'): yes
 Starting annex...
-Annex started.  Its identity with the cloud provider is
-'TestAnnex0_f2923fd1-3cad-47f3-8e19-fff9988ddacf'.  It will take about three minutes for the new machines to join the pool.
+Annex started.  Its identity with the cloud provider is 'MyFirstAnnex_f3eafb12-9d47-4544-afe9-415a08f669ab'.  It will take about three minutes for the new machines to join the pool.
+
 </code></pre></div>
+Check Amazon [EC2 Dashboard](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Home:) to see a new instance or do
+
+<div class="highlighter-rouge"><pre class="highlight"><code>
+$$ condor_status
+Name                                OpSys      Arch   State     Activity LoadAv Mem   ActvtyTime
+
+slot1@ip-172-31-16-181.ec2.internal LINUX      X86_64 Unclaimed Idle      0.000 3992  0+00:00:03
+slot2@ip-172-31-16-181.ec2.internal LINUX      X86_64 Unclaimed Idle      0.000 3992  0+00:00:31
+slot1@ip-172-31-66-71.ec2.internal  LINUX      X86_64 Unclaimed Idle      0.000 3763  0+00:05:03
+slot2@ip-172-31-66-71.ec2.internal  LINUX      X86_64 Unclaimed Idle      0.000 3763  0+00:05:03
+
+               Total Owner Claimed Unclaimed Matched Preempting Backfill  Drain
+
+  X86_64/LINUX     4     0       0         4       0          0        0      0
+
+         Total     4     0       0         4       0          0        0      0
+
+
 
 For options use:
 <div class="highlighter-rouge"><pre class="highlight"><code>
