@@ -255,10 +255,20 @@ slot2@ip-172-31-66-71.ec2.internal  LINUX      X86_64 Unclaimed Idle      0.000 
   X86_64/LINUX     4     0       0         4       0          0        0      0
 
          Total     4     0       0         4       0          0        0      0
-
--duration 8
 </code></pre></div>
-These instance will automatically terminate if unused after 0.25 hours. To change this use `-duration X` flag, where X in hours. For others options see: 
+
+These instance will automatically terminate if unused after 0.25 hours. To change this use `-idle X`, where X is in hours. Instance types can be changed using `-aws-on-demand-instance-type` flag.
+
+Note: By default `condor_annex` arranges for your annex's instances to be terminated after 0.83 hours (50 minutes) to save money. You can update this lease anytime using 
+
+<div class="highlighter-rouge"><pre class="highlight"><code>
+condor_annex -annex-name MyFirstAnnex -duration 8
+Lease updated.
+</code></pre></div>
+
+This will update your cluster to 8 hours. 
+
+For other options use:
 
 <div class="highlighter-rouge"><pre class="highlight"><code>
 $ condor_annex -help
