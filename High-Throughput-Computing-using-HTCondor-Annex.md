@@ -72,6 +72,8 @@ $ cat sleep.submit
 
 executable = /bin/sleep
 arguments = 500
++MayUseAWS = TRUE
+
 queue
 
 $ condor_submit sleep.submit
@@ -232,7 +234,7 @@ One can use HTCondor annex with on-demand instances (or spot instances), we'll n
 * How many instances do we want. For your first annex, when you're checking to make sure things work, you may only want 1-2 instances. 
 
 <div class="highlighter-rouge"><pre class="highlight"><code>
-$ condor_annex -count 1 -annex-name MyFirstAnnex
+$ condor_annex -count 1 -annex-name MyFirstAnnex -no-owner
 Will request 1 m4.large on-demand instance for 0.83 hours.  Each instance will terminate after being idle for 0.25 hours.
 Is that OK?  (Type 'yes' or 'no'): yes
 Starting annex...
