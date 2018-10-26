@@ -142,7 +142,6 @@ SEC_NEGOTIATOR_AUTHENTICATION_METHODS = PASSWORD
 SEC_CLIENT_AUTHENTICATION_METHODS = FS, PASSWORD
 ALLOW_DAEMON = condor_pool@*
 
-# Temp Allow write access from the child
 ALLOW_WRITE = *
 
 </code></pre></div>
