@@ -27,6 +27,23 @@ $ mkdir ~/condor-8.7.9; cd ~/condor-8.7.9; mkdir local
 $ tar -z -x -f ~/condor-8.7.9-*-stripped.tar.gz
 $ ./condor-8.7.9-*-stripped/condor_install --local-dir `pwd`/local --make-personal-condor
 $ . ./condor.sh
+</code></pre></div>
+
+### Configure public interface
+
+The default personal Condor uses the "loopback" interface, which means it won't talk to anyone other than itself. For condor_annex to work, the personal condor needs to use the Linux machine's public interface. In most cases, that's as simple as adding the following lines to ~/condor-8.7.9/local/condor_config.local. 
+
+<div class="highlighter-rouge"><pre class="highlight"><code>
+$ cat   ~/condor-8.7.9/local/condor_config.local
+
+NETWORK_INTERFACE = *
+CONDOR_HOST = $(FULL_HOSTNAME)
+`# CONDOR_HOST = ec2-35-169-107-32.compute-1.amazonaws.com`
+`# CONDOR_HOST should be the public host name of your machine`
+</code></pre></div>
+
+Start HTCondor to force the changes to take effect: 
+<div class="highlighter-rouge"><pre class="highlight"><code>
 $ condor_master
 </code></pre></div>
 
@@ -103,25 +120,6 @@ slot2@ip-172-31-66-71.ec2.internal LINUX      X86_64 Unclaimed Idle      0.000 3
 
          Total     2     0       0         2       0          0        0      0
 
-</code></pre></div>
-
-### Configure public interface
-
-The default personal Condor uses the "loopback" interface, which means it won't talk to anyone other than itself. For condor_annex to work, the personal condor needs to use the Linux machine's public interface. In most cases, that's as simple as adding the following lines to ~/condor-8.7.9/local/condor_config.local. 
-
-<div class="highlighter-rouge"><pre class="highlight"><code>
-$ cat   ~/condor-8.7.9/local/condor_config.local
-
-NETWORK_INTERFACE = *
-CONDOR_HOST = $(FULL_HOSTNAME)
-`# CONDOR_HOST = ec2-35-169-107-32.compute-1.amazonaws.com`
-`# CONDOR_HOST should be the public host name of your machine`
-</code></pre></div>
-
-Restart HTCondor to force the changes to take effect: 
-<div class="highlighter-rouge"><pre class="highlight"><code>
-$ condor_restart
-Sent "Restart" command to local master
 </code></pre></div>
 
 ### Configure a pool password
