@@ -108,17 +108,19 @@ spadhi ID: 1       10/16 02:07      _      1      _      1 1.0
 Total for query: 1 jobs; 0 completed, 0 removed, 0 idle, 1 running, 0 held, 0 suspended 
 Total for all users: 1 jobs; 0 completed, 0 removed, 0 idle, 1 running, 0 held, 0 suspended
 
-$ condor_status
-Name                               OpSys      Arch   State     Activity LoadAv Mem   ActvtyTime
 
-slot1@ip-172-31-66-71.ec2.internal LINUX      X86_64 Unclaimed Idle      0.000 3763  0+00:00:03
-slot2@ip-172-31-66-71.ec2.internal LINUX      X86_64 Unclaimed Idle      0.000 3763  0+00:00:03
+$ condor_status
+Name                             OpSys      Arch   State     Activity LoadAv Mem   ActvtyTime
+
+slot1@ip-10-0-1-126.ec2.internal LINUX      X86_64 Claimed   Busy      0.000 3910  0+00:00:03
+slot2@ip-10-0-1-126.ec2.internal LINUX      X86_64 Claimed   Busy      0.000 3910  0+00:00:03
 
                Total Owner Claimed Unclaimed Matched Preempting Backfill  Drain
 
-  X86_64/LINUX     2     0       0         2       0          0        0      0
+  X86_64/LINUX     2     0       2         0       0          0        0      0
 
-         Total     2     0       0         2       0          0        0      0
+         Total     2     0       2         0       0          0        0      0
+
 
 </code></pre></div>
 
