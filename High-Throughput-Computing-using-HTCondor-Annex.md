@@ -292,7 +292,7 @@ Saving to: ‘AnnexAuto.sh’
 
 $ chmod a+x AnnexAuto.sh
 
-$ ./AnnexAuto start
+$ ./AnnexAuto.sh start
 </code></pre></div>
 
 There after you can submit your jobs in the queue, annex will bring resources to your HTCondor pool
@@ -301,7 +301,7 @@ There after you can submit your jobs in the queue, annex will bring resources to
 
 <div class="highlighter-rouge"><pre class="highlight"><code>
 $ cd ~/condor-8.7.9
-$ ./AnnexAuto stop
+$ ./AnnexAuto.sh stop
 </code></pre></div>
 
 For other options use:
