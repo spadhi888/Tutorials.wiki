@@ -272,6 +272,34 @@ Lease updated.
 </code></pre></div>
 
 This will update your cluster to 8 hours. 
+### Auto run Annex to based on jobs in the queue (Event Driven)
+
+Make sure curl is installed in your system. If not install curl
+<div class="highlighter-rouge"><pre class="highlight"><code>
+$ cd ~/condor-8.7.9 ; which wget
+/usr/bin/wget
+$ wget 'https://s3-us-west-2.amazonaws.com/htcondor/AnnexAuto.sh'
+--2018-11-02 02:50:11--  https://s3-us-west-2.amazonaws.com/htcondor/AnnexAuto.sh
+Resolving s3-us-west-2.amazonaws.com (s3-us-west-2.amazonaws.com)... 52.218.245.80
+Connecting to s3-us-west-2.amazonaws.com (s3-us-west-2.amazonaws.com)|52.218.245.80|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 688 [application/x-shellscript]
+Saving to: ‘AnnexAuto.sh’
+
+100%[===========================================================>] 688         --.-K/s   in 0s      
+
+2018-11-02 02:50:11 (39.7 MB/s) - ‘AnnexAuto.sh’ saved [688/688]
+
+$ chmod a+x AnnexAuto.sh
+
+$ ./AnnexAuto start
+</code></pre></div>
+
+To switch off auto submission
+
+<div class="highlighter-rouge"><pre class="highlight"><code>
+$ cd ~/condor-8.7.9 ; ./AnnexAuto stop
+</code></pre></div>
 
 For other options use:
 
