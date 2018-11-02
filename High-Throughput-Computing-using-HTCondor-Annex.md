@@ -272,9 +272,9 @@ Lease updated.
 </code></pre></div>
 
 This will update your cluster to 8 hours. 
-### Auto run Annex to based on jobs in the queue (Event Driven)
+### Auto run Annex based on jobs in the queue (Event Driven)
 
-Make sure curl is installed in your system. If not install curl
+Make sure wget is installed in your system. If not install curl
 <div class="highlighter-rouge"><pre class="highlight"><code>
 $ cd ~/condor-8.7.9 ; which wget
 /usr/bin/wget
@@ -295,10 +295,13 @@ $ chmod a+x AnnexAuto.sh
 $ ./AnnexAuto start
 </code></pre></div>
 
-To switch off auto submission
+There after you can submit your jobs in the queue, annex will bring resources to your HTCondor pool
+
+### Switch off auto submission mode
 
 <div class="highlighter-rouge"><pre class="highlight"><code>
-$ cd ~/condor-8.7.9 ; ./AnnexAuto stop
+$ cd ~/condor-8.7.9
+$ ./AnnexAuto stop
 </code></pre></div>
 
 For other options use:
