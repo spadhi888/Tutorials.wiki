@@ -404,6 +404,12 @@ Instances not in the pool, grouped by state:
 pending i-06928b26786dc7e6e
 </code></pre></div>
 
+### File Transfer from Amazon S3 using HTCondor
+
+ec2_access_key_id = /home/local/yourlogin/.condor/aws_access_key
+ec2_secret_access_key = /home/local/yourlogin/.condor/aws_secret_key
+transfer_input_files = s3://chtc-yourbucket-test/foo
+
 ### Multiple Annexes
 <div class="highlighter-rouge"><pre class="highlight"><code>
 $ condor_status -annex
