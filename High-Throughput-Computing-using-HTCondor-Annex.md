@@ -405,10 +405,13 @@ pending i-06928b26786dc7e6e
 </code></pre></div>
 
 ### File Transfer from Amazon S3 using HTCondor
+<div class="highlighter-rouge"><pre class="highlight"><code>
 
 ec2_access_key_id = /home/local/yourlogin/.condor/aws_access_key
 ec2_secret_access_key = /home/local/yourlogin/.condor/aws_secret_key
 transfer_input_files = s3://chtc-yourbucket-test/foo
+
+</code></pre></div>
 
 ### Multiple Annexes
 <div class="highlighter-rouge"><pre class="highlight"><code>
@@ -448,7 +451,6 @@ i-09da89d40cde1f212 NamelessTestC running -
 $ condor_off -annex MyFirstAnnex
 Sent "Kill-Daemon" command for "master" to master ip-172-31-48-84.ec2.internal
 </code></pre></div>
-
 ### Stop Multiple Annexes
 <div class="highlighter-rouge"><pre class="highlight"><code>
 $ condor_off -annex
